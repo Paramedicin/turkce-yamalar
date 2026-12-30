@@ -17,7 +17,7 @@ Tüm kurulum paketleri [Releases](https://github.com/Paramedicin/turkce-yamalar/
 ## Kurulum & Kaldırma
 
 1. İlgili oyunun **Release** sayfasından `.zip` dosyasını indirip bir klasöre çıkarın (kurulum dosyası ve varsa `.dat` dosyası aynı klasörde kalmalı).
-2. Kurulum aracını çalıştırın — **Starsector** paketinde `.exe` yoktur, **`Yamayi_Kur.bat`** dosyasına çift tıklayın (oyunun kendi Java 17'sini kullanır, VirusTotal `0/65` temiz). Diğer oyunlarda `.exe` kurulum aracını açıp oyun klasörünü seçerek **Yamayı Kur** butonuna tıklayın.
+2. Kurulum aracını çalıştırın — **Starsector** paketinde `.exe` yoktur, **`Yamayi_Kur.bat`** dosyasına çift tıklayın (oyunun kendi Java 17'sini kullanır, VirusTotal `0/64` temiz). Diğer oyunlarda `.exe` kurulum aracını açıp oyun klasörünü seçerek **Yamayı Kur** butonuna tıklayın.
 3. Kaldırmak için kurulum aracını tekrar açıp **Yamayı Kaldır** / **Orijinale Dön** butonuna tıklayın; orijinal dosyalar yedekten geri yüklenir.
 
 <a id="guvenlik-virustotal"></a>
