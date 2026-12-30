@@ -8,6 +8,7 @@ Tüm kurulum paketleri [Releases](https://github.com/Paramedicin/turkce-yamalar/
 
 | Oyun | Sürüm | Uyumluluk | İndirme |
 | --- | --- | --- | --- |
+| **Starsector** | `v2.8` | PC (0.98.5a-RC10+ · Dinamik JavaAgent) | [Release v2.8](https://github.com/Paramedicin/turkce-yamalar/releases/tag/starsector-v2.8) |
 | **Mato Anomalies (+ Digital Shadows DLC)** | `v1.4` | Steam / Epic / GOG / RUNE | [Release v1.4](https://github.com/Paramedicin/turkce-yamalar/releases/tag/mato-anomalies-v1.4) |
 | **Hero's Adventure: Road to Passion (+ DLC1)** | `v1.1` | Steam / GOG / Epic | [Release v1.1](https://github.com/Paramedicin/turkce-yamalar/releases/tag/heros-adventure-v1.1) |
 | **ReStory: Chill Electronics Repairs** | `v1.1` | PC (Steam / diğer) | [Release v1.1](https://github.com/Paramedicin/turkce-yamalar/releases/tag/restory-v1.1) |
@@ -19,8 +20,34 @@ Tüm kurulum paketleri [Releases](https://github.com/Paramedicin/turkce-yamalar/
 2. Kurulum `.exe` dosyasını çalıştırın ve oyun klasörünü seçip **Yamayı Kur** butonuna tıklayın.
 3. Kaldırmak için kurulum aracını tekrar açıp **Yamayı Kaldır** / **Orijinale Dön** butonuna tıklayın; orijinal dosyalar yedekten geri yüklenir.
 
-## Güvenlik ve SHA-256 Notu
+<a id="guvenlik-virustotal"></a>
+## Güvenlik, VirusTotal ve Yanlış Pozitif (False Positive) Açıklaması
 
-Ücretsiz topluluk yamaları ücretli bir kod imzalama sertifikasına sahip olmadığı için bazı antivirüs motorları yanlış uyarı (*false positive*) verebilir. Her Release sayfasında Windows Defender tarama durumu ve **SHA-256** doğrulama kodları paylaşılır.
+### Neden VirusTotal'da yanlış uyarı (False Positive) çıkabiliyor?
+
+- **Dijital kod imzalama sertifikası olmaması:** Bu yamalar tamamen ücretsiz topluluk projeleridir; yıllık ücretli ticari bir kod imzalama (OV/EV) sertifikası taşımazlar. Küçük ve agresif antivirüs motorları ile Windows SmartScreen, yeni ve imzasız `.exe` dosyalarını otomatik olarak `Generic`, `Malware.AI`, `Heur`, `Suspicious`, `Unsafe`, `Win64:Evo-gen` gibi genel etiketlerle işaretleyebilir.
+- **Sezgisel / yapay zekâ (heuristic/ML) davranışı:** Kurulum aracının oyun klasöründe dosya okuyup değiştirmesi, yedek alması ve Steam/GOG kurulum yolunu kayıt defterinden salt okunur araması bazı makine öğrenmesi modellerini yanlış tetikleyebilir.
+- **Dosya entropisi ve paket mimarisi:** Eski tek-dosya `.exe` paketlerinde çeviri verisi doğrudan `.exe` içine gömüldüğü için dosya entropisi yükselebiliyordu. Güncel standartta bu riski en aza indirmek için düşük entropili küçük bir x64 `.exe` + harici `.dat` veri dosyası + `OKU_BENI.txt` tek `.zip` içinde paketlenmektedir.
+
+### VirusTotal sonucu nasıl okunmalı?
+
+- 70'ten fazla motor içinde yalnızca birkaç küçük veya sezgisel motorun `Generic` / `AI` / `Heur` / `Suspicious` türünde genel uyarı vermesi, buna karşılık **Microsoft Defender, Kaspersky, Bitdefender, ESET, Malwarebytes** gibi ana motorların temiz çıkması klasik bir **yanlış pozitif (false positive)** tablosudur.
+- Yayın öncesinde tüm paketler **Windows Defender** ile taranır (`0` tehdit) ve her Release sayfasında resmi **SHA-256** özetleri paylaşılır.
+
+### Kurulum araçlarımız teknik olarak ne yapar / ne yapmaz?
+
+- **%100 Çevrimdışı:** İnternete bağlanmaz, telemetri veya veri göndermez, arka planda hiçbir dosya indirmez.
+- **Sisteme müdahale etmez:** Windows başlangıcına eklenmez, servis kurmaz; kayıt defterini yalnızca Steam/GOG oyun klasörünü bulmak için **salt okunur** okur.
+- **Korumalı oyun dosyalarına dokunmaz:** `*.exe`, `*.dll`, `.rne`, `steam_api*`, `steam_emu.ini` dosyaları değiştirilmez (Starsector'da çekirdek `.jar` dosyalarına bile diskte dokunulmaz).
+- **Gizleme (obfuscation) veya paketleyici (UPX) yok:** Standart Windows `.NET Framework 4.x` (`csc.exe /platform:x64`) ile derlenir; **ILSpy** veya **dnSpy** ile kurulum `.exe` dosyasının kaynak kodu doğrudan açılıp incelenebilir.
+- **Yedekli ve dışa aktarılabilir:** Değiştirilen tüm dosyalar oyun klasöründeki `_TR_Yedek` içine SHA-256 doğrulamalı olarak yedeklenir ve tek tıkla orijinal hâline döndürülür. Güncel kurulumlarda **Dışa Aktar** seçeneği ile içerik kurulum yapmadan da incelenebilir.
+
+### SHA-256 Doğrulama (PowerShell)
+
+İndirdiğiniz paketin Release sayfasındaki özetle birebir eşleştiğini doğrulamak için PowerShell'de şu komutu çalıştırabilirsiniz:
+
+```powershell
+Get-FileHash ".\<dosya-adi>.zip" -Algorithm SHA256
+```
 
 İyi oyunlar! — **by Kai**
