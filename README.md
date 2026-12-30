@@ -8,7 +8,7 @@ Tüm kurulum paketleri [Releases](https://github.com/Paramedicin/turkce-yamalar/
 
 | Oyun | Sürüm | Uyumluluk | İndirme |
 | --- | --- | --- | --- |
-| **Starsector** | `v2.8` | PC (0.98.5a-RC10+ · Dinamik JavaAgent) | [Release v2.8](https://github.com/Paramedicin/turkce-yamalar/releases/tag/starsector-v2.8) |
+| **Starsector** | `v2.8` | PC (0.98.5a-RC10+ · Sıfır EXE / Java 17) | [Release v2.8](https://github.com/Paramedicin/turkce-yamalar/releases/tag/starsector-v2.8) |
 | **Mato Anomalies (+ Digital Shadows DLC)** | `v1.4` | Steam / Epic / GOG / RUNE | [Release v1.4](https://github.com/Paramedicin/turkce-yamalar/releases/tag/mato-anomalies-v1.4) |
 | **Hero's Adventure: Road to Passion (+ DLC1)** | `v1.1` | Steam / GOG / Epic | [Release v1.1](https://github.com/Paramedicin/turkce-yamalar/releases/tag/heros-adventure-v1.1) |
 | **ReStory: Chill Electronics Repairs** | `v1.1` | PC (Steam / diğer) | [Release v1.1](https://github.com/Paramedicin/turkce-yamalar/releases/tag/restory-v1.1) |
@@ -16,8 +16,8 @@ Tüm kurulum paketleri [Releases](https://github.com/Paramedicin/turkce-yamalar/
 
 ## Kurulum & Kaldırma
 
-1. İlgili oyunun **Release** sayfasından `.zip` dosyasını indirip bir klasöre çıkarın (`.exe` ve varsa `.dat` dosyası aynı klasörde kalmalı).
-2. Kurulum `.exe` dosyasını çalıştırın ve oyun klasörünü seçip **Yamayı Kur** butonuna tıklayın.
+1. İlgili oyunun **Release** sayfasından `.zip` dosyasını indirip bir klasöre çıkarın (kurulum dosyası ve varsa `.dat` dosyası aynı klasörde kalmalı).
+2. Kurulum aracını çalıştırın — **Starsector** paketinde `.exe` yoktur, **`Yamayi_Kur.bat`** dosyasına çift tıklayın (oyunun kendi Java 17'sini kullanır, VirusTotal `0/66` temiz). Diğer oyunlarda `.exe` kurulum aracını açıp oyun klasörünü seçerek **Yamayı Kur** butonuna tıklayın.
 3. Kaldırmak için kurulum aracını tekrar açıp **Yamayı Kaldır** / **Orijinale Dön** butonuna tıklayın; orijinal dosyalar yedekten geri yüklenir.
 
 <a id="guvenlik-virustotal"></a>
